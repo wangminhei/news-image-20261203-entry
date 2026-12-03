@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>World News — Thursday, 3 December 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1024px;
+    height: 1024px;
+    overflow: hidden;
+    background: #F6F1E7;
+    color: #161513;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  .page {
+    width: 1024px;
+    height: 1024px;
+    padding: 20px 24px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(185, 58, 38, 0.05), transparent 40%),
+      radial-gradient(circle at 90% 92%, rgba(28, 78, 128, 0.06), transparent 45%),
+      #F6F1E7;
+  }
+  .masthead {
+    border-top: 5px solid #161513;
+    border-bottom: 2px solid #161513;
+    padding: 8px 0 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .masthead-meta {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #5C554B;
+    margin-bottom: 2px;
+  }
+  .masthead-title {
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    line-height: 1.02;
+    color: #161513;
+  }
+  .masthead-date-bar {
+    margin-top: 5px;
+    width: 100%;
+    border-top: 1px solid #C8BEB0;
+    padding-top: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: #B42318;
+  }
+  .masthead-date-bar span.dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #161513; display: inline-block;
+  }
+
+  .grid-top {
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 14px;
+    height: 368px;
+  }
+  .grid-mid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    height: 300px;
+  }
+  .grid-bot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .card {
+    background: #FBF8F2;
+    border: 1.5px solid #2A2622;
+    border-radius: 4px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .card.hero {
+    border-top: 5px solid #B42318;
+  }
+  .card.ukraine {
+    border-top: 5px solid #1D4ED8;
+  }
+  .card.asia {
+    border-top: 4px solid #C2410C;
+  }
+  .card.africa {
+    border-top: 4px solid #0F766E;
+  }
+  .card.tech {
+    border-top: 4px solid #4338CA;
+  }
+  .card.culture {
+    border-top: 4px solid #A16207;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .card.word {
+    border-top: 4px solid #7E22CE;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 2px;
+    color: #fff;
+    margin-bottom: 5px;
+    align-self: flex-start;
+  }
+  .tag.red { background: #B42318; }
+  .tag.blue { background: #1D4ED8; }
+  .tag.orange { background: #C2410C; }
+  .tag.teal { background: #0F766E; }
+  .tag.indigo { background: #4338CA; }
+  .tag.gold { background: #A16207; }
+  .tag.purple { background: #7E22CE; }
+
+  .headline-lg {
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.12;
+    color: #111;
+    margin-bottom: 6px;
+  }
+  .headline-md {
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.14;
+    color: #111;
+    margin-bottom: 5px;
+  }
+  .headline-sm {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #111;
+    margin-bottom: 4px;
+  }
+  .deck {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.32;
+    color: #36322D;
+  }
+  .art-box {
+    width: 100%;
+    border: 1px solid #D8CFC0;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #1B2430;
+    margin: 6px 0;
+  }
+  .art-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stat-pill {
+    display: inline-block;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: #B42318;
+    background: #FEE2E2;
+    border: 1px solid #FCA5A5;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="masthead-meta">
+      <span>GLOBAL BRIEFING · EDITION 2026-12-03</span>
+      <span>6 REGIONS · SECURITY · DIPLOMACY · TECH · CULTURE</span>
+    </div>
+    <div class="masthead-title">THE WORLD IN ONE DAY</div>
+    <div class="masthead-date-bar">
+      <span class="dot"></span>
+      <span>THURSDAY, 3 DECEMBER 2026</span>
+      <span class="dot"></span>
+    </div>
+  </header>
+
+  <section class="grid-top">
+    <!-- STORY 1: MIDDLE EAST / STRAIT OF HORMUZ + RIYADH -->
+    <article class="card hero">
+      <div>
+        <span class="tag red">MIDDLE EAST · GULF SECURITY</span>
+        <h1 class="headline-lg">Hormuz Tanker Mine Strike &amp; Houthi Missile Debris Hits Riyadh</h1>
+      </div>
+      <div class="art-box">
+        <svg viewBox="0 0 540 165" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10253A"/>
+              <stop offset="100%" stop-color="#1D3E5E"/>
+            </linearGradient>
+            <radialGradient id="gBlast" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FEF08A"/>
+              <stop offset="45%" stop-color="#F97316"/>
+              <stop offset="100%" stop-color="#B91C1C" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="540" height="165" fill="url(#gSea)"/>
+          <!-- Coastlines -->
+          <path d="M0,0 L540,0 L540,46 Q430,66 355,44 Q285,24 220,56 Q135,70 0,34 Z" fill="#C9A87C" opacity="0.92"/>
+          <path d="M0,126 Q110,104 205,124 Q310,145 415,112 Q475,98 540,118 L540,165 L0,165 Z" fill="#D8BC94" opacity="0.92"/>
+          <!-- Strait shipping lane -->
+          <path d="M35,88 Q185,78 305,86 T510,76" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>
+          <!-- Tanker silhouette -->
+          <g transform="translate(210,74)">
+            <polygon points="0,12 105,12 115,3 14,3" fill="#27272A"/>
+            <rect x="8" y="-8" width="20" height="11" fill="#E5E7EB"/>
+            <rect x="34" y="0" width="58" height="4" fill="#991B1B"/>
+          </g>
+          <!-- Explosion plume -->
+          <circle cx="290" cy="68" r="34" fill="url(#gBlast)"/>
+          <path d="M278,66 Q290,26 306,42 Q325,22 332,46 Q345,58 315,72 Z" fill="#44403C" opacity="0.75"/>
+          <!-- Missile arc toward Riyadh -->
+          <path d="M55,148 Q125,80 185,134" fill="none" stroke="#FCA5A5" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <circle cx="185" cy="134" r="6" fill="#EF4444"/>
+          <circle cx="185" cy="134" r="12" fill="none" stroke="#FCA5A5" stroke-width="1.5"/>
+          <!-- Map labels -->
+          <text x="16" y="24" fill="#292524" font-family="Segoe UI, Arial" font-size="12" font-weight="800">IRAN</text>
+          <text x="372" y="96" fill="#E0F2FE" font-family="Segoe UI, Arial" font-size="12" font-weight="700" letter-spacing="1">STRAIT OF HORMUZ</text>
+          <text x="16" y="154" fill="#292524" font-family="Segoe UI, Arial" font-size="12" font-weight="800">SAUDI ARABIA · RIYADH</text>
+        </svg>
+      </div>
+      <p class="deck">
+        An oil tanker exploded after striking an Iranian sea mine as U.S. airstrikes hit missile sites and the IRGC warned of threats to AI data centers. Separately, intercepted Houthi cruise missile debris damaged a Riyadh office tower, while the U.S. Treasury cut off UBL’s UAE branches over Iran sanctions evasion.
+      </p>
+    </article>
+
+    <!-- STORY 2: EUROPE / UKRAINE -->
+    <article class="card ukraine">
+      <div>
+        <span class="tag blue">EUROPE · UKRAINE WAR</span>
+        <h2 class="headline-lg">Russian Strikes Hit Central Kyiv; Europe Warns of Spillover</h2>
+      </div>
+      <div class="art-box">
+        <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0F172A"/>
+              <stop offset="100%" stop-color="#1E3A8A"/>
+            </linearGradient>
+          </defs>
+          <rect width="360" height="155" fill="url(#gNight)"/>
+          <!-- Air defense beams -->
+          <line x1="70" y1="138" x2="215" y2="30" stroke="#60A5FA" stroke-width="2" opacity="0.5"/>
+          <line x1="285" y1="138" x2="180" y2="42" stroke="#FDE047" stroke-width="2" opacity="0.6"/>
+          <!-- Impact glow -->
+          <circle cx="205" cy="86" r="24" fill="#F97316" opacity="0.45"/>
+          <circle cx="205" cy="86" r="10" fill="#FEF08A" opacity="0.85"/>
+          <!-- Kyiv Skyline -->
+          <path d="M0,155 L0,115 L28,115 L28,96 L52,96 L52,112 L75,112 L75,78 L98,78 L98,110 L126,110 L134,88 L142,110 L175,110 L175,84 L222,84 L222,106 L252,106 L252,72 L276,72 L276,102 L308,102 L308,90 L336,90 L336,114 L360,114 L360,155 Z" fill="#0B1120"/>
+          <!-- Ukraine color stripe -->
+          <rect x="14" y="14" width="44" height="12" fill="#2563EB"/>
+          <rect x="14" y="26" width="44" height="12" fill="#FACC15"/>
+          <text x="68" y="30" fill="#E2E8F0" font-family="Segoe UI, Arial" font-size="13" font-weight="800" letter-spacing="1">KYIV UNDER FIRE</text>
+        </svg>
+      </div>
+      <p class="deck">
+        Drones and missiles struck near foreign embassies and a shopping mall in central Kyiv, causing civilian casualties. Germany’s Boris Pistorius, Estonia, and U.S. Secretary of State Marco Rubio warned the conflict risks widening.
+      </p>
+    </article>
+  </section>
+
+  <section class="grid-mid">
+    <!-- STORY 3: ASIA / DIPLOMACY -->
+    <article class="card asia">
+      <div>
+        <span class="tag orange">ASIA · DIPLOMACY</span>
+        <h3 class="headline-md">Kim Jong Un Arrives in Beijing for First China Visit in 15 Years</h3>
+      </div>
+      <div class="art-box">
+        <svg viewBox="0 0 300 102" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="102" fill="#7C2D12"/>
+          <rect y="74" width="300" height="28" fill="#431407"/>
+          <!-- Great Hall columns -->
+          <g fill="#FDE68A" opacity="0.9">
+            <rect x="35" y="24" width="12" height="50"/>
+            <rect x="75" y="24" width="12" height="50"/>
+            <rect x="115" y="24" width="12" height="50"/>
+            <rect x="173" y="24" width="12" height="50"/>
+            <rect x="213" y="24" width="12" height="50"/>
+            <rect x="253" y="24" width="12" height="50"/>
+          </g>
+          <rect x="22" y="14" width="256" height="11" fill="#F59E0B"/>
+          <!-- Diplomatic star emblem -->
+          <polygon points="150,32 155,46 170,46 158,54 162,68 150,59 138,68 142,54 130,46 145,46" fill="#FACC15"/>
+          <text x="150" y="92" text-anchor="middle" fill="#FEF3C7" font-family="Segoe UI, Arial" font-size="11" font-weight="800" letter-spacing="1.2">BEIJING STATE SUMMIT</text>
+        </svg>
+      </div>
+      <p class="deck">
+        Chinese President Xi Jinping received North Korea’s leader in Beijing for high-level talks amid shifting regional alliances.
+      </p>
+    </article>
+
+    <!-- STORY 4: AFRICA / MIGRATION -->
+    <article class="card africa">
+      <div>
+        <span class="tag teal">AFRICA · HUMANITARIAN</span>
+        <h3 class="headline-md">At Least 224 Dead in Migrant Shipwreck Off Mauritania</h3>
+      </div>
+      <div class="art-box">
+        <svg viewBox="0 0 300 102" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="102" fill="#0F2C33"/>
+          <path d="M0,62 Q38,48 75,62 T150,62 T225,62 T300,62 L300,102 L0,102 Z" fill="#115E59"/>
+          <path d="M0,78 Q45,66 90,78 T180,78 T270,78 T300,74 L300,102 L0,102 Z" fill="#0D9488" opacity="0.65"/>
+          <!-- Capsized hull -->
+          <path d="M72,62 Q115,38 162,60 Z" fill="#E2E8F0"/>
+          <!-- Big somber stat -->
+          <rect x="184" y="16" width="100" height="44" rx="4" fill="#991B1B"/>
+          <text x="234" y="39" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="22" font-weight="900">224+</text>
+          <text x="234" y="53" text-anchor="middle" fill="#FECACA" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700">REPORTED DEAD</text>
+          <text x="16" y="92" fill="#CCFBF1" font-family="Segoe UI, Arial" font-size="11" font-weight="800" letter-spacing="1">ATLANTIC COAST · MAURITANIA</text>
+        </svg>
+      </div>
+      <p class="deck">
+        A migrant vessel capsized off West Africa in one of the deadliest Atlantic maritime disasters reported this year.
+      </p>
+    </article>
+
+    <!-- STORY 5: TECH / US SENATE -->
+    <article class="card tech">
+      <div>
+        <span class="tag indigo">U.S. · TECH &amp; SECURITY</span>
+        <h3 class="headline-md">Nvidia CEO Faces Senate; Tech Urges Quantum Encryption</h3>
+      </div>
+      <div class="art-box">
+        <svg viewBox="0 0 300 102" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="102" fill="#1E1B4B"/>
+          <!-- Circuit traces -->
+          <path d="M0,26 H60 L78,44 H115 M300,72 H235 L215,54 H185" stroke="#6366F1" stroke-width="2" fill="none" opacity="0.7"/>
+          <!-- AI Chip -->
+          <rect x="115" y="20" width="70" height="58" rx="6" fill="#312E81" stroke="#A5B4FC" stroke-width="2.5"/>
+          <rect x="131" y="34" width="38" height="30" rx="3" fill="#4F46E5"/>
+          <text x="150" y="53" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="13" font-weight="900">AI</text>
+          <!-- Lock icon -->
+          <rect x="238" y="24" width="26" height="20" rx="3" fill="#38BDF8"/>
+          <path d="M244,24 V18 A7,7 0 0,1 258,18 V24" fill="none" stroke="#38BDF8" stroke-width="3"/>
+          <text x="150" y="93" text-anchor="middle" fill="#C7D2FE" font-family="Segoe UI, Arial" font-size="10.5" font-weight="800" letter-spacing="1">CHIPS &amp; POST-QUANTUM LOCK</text>
+        </svg>
+      </div>
+      <p class="deck">
+        Jensen Huang conceded some Nvidia AI chips were likely diverted. OpenAI, Google, Anthropic and Apple backed urgent encryption upgrades.
+      </p>
+    </article>
+  </section>
+
+  <section class="grid-bot">
+    <!-- STORY 6: UNESCO / THAILAND -->
+    <article class="card culture">
+      <svg width="96" height="96" viewBox="0 0 96 96" style="flex-shrink:0;" xmlns="http://www.w3.org/2000/svg">
+        <rect width="96" height="96" rx="6" fill="#451A03"/>
+        <path d="M20,76 L32,32 L48,20 L64,32 L76,76 Z" fill="#F59E0B" opacity="0.9"/>
+        <path d="M36,76 L48,36 L60,76 Z" fill="#FEF3C7"/>
+        <circle cx="48" cy="24" r="5" fill="#FDE047"/>
+        <text x="48" y="89" text-anchor="middle" fill="#FDE68A" font-family="Segoe UI, Arial" font-size="9.5" font-weight="800">UNESCO</text>
+      </svg>
+      <div>
+        <span class="tag gold">CULTURE · SOUTHEAST ASIA</span>
+        <h3 class="headline-sm">Thailand’s “Chud Thai” Wins UNESCO Heritage Status</h3>
+        <p class="deck">Traditional Thai national dress was officially inscribed on UNESCO’s Intangible Cultural Heritage list during sessions in Xiamen, China.</p>
+      </div>
+    </article>
+
+    <!-- STORY 7: OXFORD WORD OF THE YEAR + BBC REVIEW -->
+    <article class="card word">
+      <svg width="96" height="96" viewBox="0 0 96 96" style="flex-shrink:0;" xmlns="http://www.w3.org/2000/svg">
+        <rect width="96" height="96" rx="6" fill="#3B0764"/>
+        <rect x="10" y="18" width="76" height="36" rx="4" fill="#A855F7"/>
+        <text x="48" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="11" font-weight="900">WORD OF</text>
+        <text x="48" y="48" text-anchor="middle" fill="#FEF08A" font-family="Segoe UI, Arial" font-size="12" font-weight="900">2026</text>
+        <text x="48" y="76" text-anchor="middle" fill="#E9D5FF" font-family="Georgia, serif" font-size="13" font-style="italic" font-weight="700">slopaganda</text>
+      </svg>
+      <div>
+        <span class="tag purple">MEDIA · LANGUAGE</span>
+        <h3 class="headline-sm">Oxford Names “Slopaganda” 2026 Word of the Year</h3>
+        <p class="deck">Oxford University Press spotlighted AI-driven online propaganda; separately, the BBC launched an independent review of its Israel–Palestine coverage.</p>
+      </div>
+    </article>
+  </section>
+</div>
+</body>
+</html>
